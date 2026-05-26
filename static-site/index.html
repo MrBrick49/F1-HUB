@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" translate="yes">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="F1 HUB is a lightweight Formula 1 website with standings, race calendar, and race center."
+    />
+    <title>F1 HUB</title>
+    <link rel="preconnect" href="https://api.jolpi.ca" />
+    <link rel="preconnect" href="https://api.openf1.org" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="loading-screen" id="loading-screen">
+      <div class="loader-mark">F1</div>
+      <div class="loader-track">
+        <span></span>
+      </div>
+      <p>Loading F1 HUB</p>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="F1 HUB homepage">
+        <span>F1</span> HUB
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#standings">Standings</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#race-center">Race Center</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <img src="images/f1-hero.jpg" alt="Formula 1 race car on track" />
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <div class="live-pill">
+            <span></span>
+            <strong><span data-season>2026</span> HUB LIVE</strong>
+          </div>
+          <h1>
+            SPEED IS
+            <span>UNCOMPROMISING</span>
+          </h1>
+          <p>
+            Dive into the world of Formula 1 with live data, sharp analysis, and a full view of
+            the <span data-season>2026</span> season.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#standings">Explore Drivers</a>
+            <a class="button secondary" href="#race-center">Race Overview</a>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Live overview">
+          <div class="race-card">
+            <span class="card-label">Next Race</span>
+            <strong id="next-race-name">Loading calendar...</strong>
+            <span id="next-race-meta">Please wait</span>
+          </div>
+          <div class="metric-row">
+            <div>
+              <span>Races</span>
+              <strong id="race-count">--</strong>
+            </div>
+            <div>
+              <span>Leader</span>
+              <strong id="leader-name">--</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="standings">
+        <div class="section-heading">
+          <span>Championship</span>
+          <h2>Standings</h2>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Driver Standings</h3>
+              <span id="drivers-status">Live</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pos</th>
+                    <th>Driver</th>
+                    <th>Team</th>
+                    <th>Points</th>
+                  </tr>
+                </thead>
+                <tbody id="drivers-table">
+                  <tr>
+                    <td colspan="4">Loading data...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="table-toggle" id="drivers-toggle" type="button" hidden>
+              Show Full Driver Standings
+            </button>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Constructor Standings</h3>
+              <span id="constructors-status">Live</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pos</th>
+                    <th>Team</th>
+                    <th>Wins</th>
+                    <th>Points</th>
+                  </tr>
+                </thead>
+                <tbody id="constructors-table">
+                  <tr>
+                    <td colspan="4">Loading data...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="table-toggle" id="constructors-toggle" type="button" hidden>
+              Show Full Constructor Standings
+            </button>
+          </article>
+        </div>
+
+        <figure class="garage-banner">
+          <img src="images/f1-garage.jpg" alt="Formula 1 garage" />
+          <figcaption>
+            <strong>Engineering decides the margin.</strong>
+            <span>Milliseconds separate the front row from the midfield.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="calendar">
+        <div class="section-heading">
+          <span>Schedule</span>
+          <h2>Race Calendar</h2>
+        </div>
+        <div class="calendar-list" id="calendar-list">
+          <div class="empty-state">Loading calendar...</div>
+        </div>
+      </section>
+
+      <section class="section" id="race-center">
+        <div class="section-heading">
+          <span>Race Center</span>
+          <h2>Current Focus</h2>
+        </div>
+        <div class="grid race-grid">
+          <article class="panel focus-panel">
+            <span class="card-label">Featured Race</span>
+            <h3 id="focus-race-name">Loading data...</h3>
+            <p id="focus-race-details">Preparing the race calendar.</p>
+            <div class="focus-stats">
+              <div>
+                <span>Date</span>
+                <strong id="focus-date">--</strong>
+              </div>
+              <div>
+                <span>Location</span>
+                <strong id="focus-location">--</strong>
+              </div>
+              <div>
+                <span>Status</span>
+                <strong id="focus-status">--</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Latest Result</h3>
+              <span id="results-status">Live</span>
+            </div>
+            <ol class="result-list" id="result-list">
+              <li>Loading data...</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>F1 HUB Project. Not affiliated with Formula 1.</p>
+      <p>Data: Jolpica Ergast API and OpenF1.</p>
+    </footer>
+  </body>
+</html>
